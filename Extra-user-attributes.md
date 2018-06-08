@@ -1,6 +1,22 @@
 Normally when a user logs in, the only information made available to CAS clients about the user is their authenticated username. But what if you want additional information like the user's full name or group membership?
 
-As of version 0.7.0, the CAS server is able to send back this extra information in authentication responses. Currently, however, only the RubyCAS-Client is able to read this additional data. Without modification, clients for other platforms will continue to only see the username. *(Is this still true?)*
+As of version 0.7.0, the CAS server is able to send back this extra information in authentication responses. As of version 1.1.1 [[see code](https://github.com/rubycas/rubycas-server/pull/165)] the extra information is sent back wrapped in a `<cas:attributes>` XML tag per the [CAS spec](https://apereo.github.io/cas/4.2.x/protocol/CAS-Protocol-Specification.html#appendix-a-cas-response-xml-schema). 
+
+Example Response Shape:
+```xml
+<cas:serviceResponse xmlns:cas="http://www.yale.edu/tp/cas">
+    <cas:authenticationSuccess>
+        <cas:user>John Doe</cas:user> 
+        <!-- ... -->
+        <cas:attributes>
+            <cas:authenticationDate>2015-11-12T09:30:10Z</cas:authenticationDate>
+            <cas:longTermAuthenticationRequestTokenUsed>true</cas:longTermAuthenticationRequestTokenUsed>
+            <cas:isFromNewLogin>true</cas:isFromNewLogin>
+            <cas:myAttribute>myValue</cas:myAttribute>
+        </cas:attributes>
+    </cas:authenticationSuccess>
+</cas:serviceResponse>
+```
 
 ### Configuring RubyCAS-Server to send back extra user attributes
 
