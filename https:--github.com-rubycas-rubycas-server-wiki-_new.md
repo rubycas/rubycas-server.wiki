@@ -1,0 +1,1 @@
+https://github.com/rubycas/rubycas-server/wiki/_new
